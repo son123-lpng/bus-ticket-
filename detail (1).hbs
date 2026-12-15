@@ -1,0 +1,27 @@
+<div class="row">
+  <div class="col-lg-8">
+    <h2>{{trip.route_name}}</h2>
+    <p class="text-muted">{{trip.from_station}} → {{trip.to_station}}</p>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Khởi hành:</strong> {{datetime trip.departure_time}}</p>
+            <p><strong>Dự kiến đến:</strong> {{datetime trip.arrival_time}}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Loại xe:</strong> {{trip.bus_type}}</p>
+            <p><strong>Biển số:</strong> {{trip.plate_number}}</p>
+            <p><strong>Còn ghế:</strong> {{trip.available_seats}} / {{trip.total_seats}}</p>
+          </div>
+        </div>
+        <hr>
+        <p class="fs-4 text-primary mb-0">Giá vé: <strong>{{money trip.price}}</strong> / ghế</p>
+      </div>
+    </div>
+
+    <a href="/booking/{{trip.id}}" class="btn btn-primary btn-lg">Đặt vé ngay</a>
+    <a href="/trips/search" class="btn btn-outline-secondary btn-lg ms-2">Quay lại tìm kiếm</a>
+  </div>
+</div>

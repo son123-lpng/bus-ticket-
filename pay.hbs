@@ -1,0 +1,29 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+        Thanh toán (giả lập)
+      </div>
+      <div class="card-body">
+        <p>Mã đặt chỗ: <strong>{{booking.booking_code}}</strong></p>
+        <p>Hành khách: {{booking.passenger_name}}</p>
+        <p>SĐT: {{booking.passenger_phone}}</p>
+        <p>Ghế: 
+          {{#each seats}}
+            <span class="badge bg-secondary">{{seat_code}}</span>
+          {{/each}}
+        </p>
+        <p class="fs-4">Tổng tiền: <strong class="text-primary">{{money booking.total_amount}}</strong></p>
+
+        <hr>
+        <p class="text-muted small">Đây là thanh toán giả lập. Nhấn nút bên dưới để xác nhận đã thanh toán.</p>
+
+        <form action="/booking/pay/{{booking.booking_code}}" method="POST">
+          <button type="submit" class="btn btn-success w-100 btn-lg">
+            Xác nhận thanh toán
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

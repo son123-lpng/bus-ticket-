@@ -1,0 +1,107 @@
+{{#if error}}
+  <div class="alert alert-danger">{{error}}</div>
+{{else}}
+  <h2 class="mb-3">Đặt vé: {{trip.route_name}}</h2>
+  <p class="text-muted">{{datetime trip.departure_time}} · {{money trip.price}}/ghế</p>
+
+  <form action="/booking" method="POST" id="bookingForm">
+    <input type="hidden" name="trip_id" value="{{trip.id}}">
+
+    <div class="row">
+      <!-- Sơ đồ ghế -->
+      <div class="col-lg-7 mb-4">
+        <div class="card">
+          <div class="card-header">Chọn ghế</div>
+          <div class="card-body">
+            <div class="mb-3">
+              <span class="seat" style="background:#f8f9fa"></span> Trống
+              <span class="seat vip ms-2"></span> VIP
+              <span class="seat booked ms-2"></span> Đã đặt
+              <span class="seat selected ms-2"></span> Đang chọn
+            </div>
+            <div id="seatMap">
+              {{#each trip.seats}}
+                {{#if is_booked}}
+                  <div class="seat booked" title="Đã đặt">{{seat_code}}</div>
+                {{else}}
+                  <div class="seat {{#if (eq seat_type "vip")}}vip{{/if}}" 
+                       data-code="{{seat_code}}" 
+                       onclick="toggleSeat(this)">{{seat_code}}</div>
+                {{/if}}
+              {{/each}}
+            </div>
+            <div id="selectedSeatsHidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THông tin khách -->
+      <div class="col-lg-5">
+        <div class="card">
+          <div class="card-header">Thông tin hành khách</div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label class="form-label">Họ tên *</label>
+              <input type="text" name="passenger_name" class="form-control" required
+                     value="{{#if user}}{{user.full_name}}{{/if}}">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Số điện thoại {{#unless user.phone}}*{{/unless}}</label>
+              <input type="text" name="passenger_phone" class="form-control"
+                     value="{{user.phone}}" {{#unless user.phone}}required{{/unless}}
+                     placeholder="Có thể nhập số khác nếu muốn">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email (nhận vé)</label>
+              <input type="email" name="passenger_email" class="form-control"
+                     value="{{#if user}}{{user.email}}{{/if}}">
+            </div>
+
+            <div class="alert alert-info py-2">
+              Đã chọn: <strong id="selectedCount">0</strong> ghế · 
+              Tổng: <strong id="totalPrice">0đ</strong>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" id="btnSubmit" disabled>
+              Tiếp tục thanh toán
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <script>
+    const pricePerSeat = {{trip.price}};
+    let selected = [];
+
+    function toggleSeat(el) {
+      const code = el.dataset.code;
+      if (el.classList.contains('selected')) {
+        el.classList.remove('selected');
+        selected = selected.filter(s => s !== code);
+      } else {
+        el.classList.add('selected');
+        selected.push(code);
+      }
+      updateUI();
+    }
+
+    function updateUI() {
+      document.getElementById('selectedCount').innerText = selected.length;
+      document.getElementById('totalPrice').innerText = (selected.length * pricePerSeat).toLocaleString('vi-VN') + 'đ';
+      document.getElementById('btnSubmit').disabled = selected.length === 0;
+
+      // Tạo input hidden
+      const container = document.getElementById('selectedSeatsHidden');
+      container.innerHTML = '';
+      selected.forEach(code => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'seats';
+        input.value = code;
+        container.appendChild(input);
+      });
+    }
+  </script>
+{{/if}}

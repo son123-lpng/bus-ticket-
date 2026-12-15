@@ -1,0 +1,36 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h3 class="mb-3">Tra cứu vé bằng mã đặt chỗ</h3>
+
+    <form action="/booking/lookup" method="POST" class="mb-4">
+      <div class="input-group">
+        <input type="text" name="code" class="form-control form-control-lg" 
+               placeholder="VD: BTXXXXXX" required>
+        <button class="btn btn-primary" type="submit">Tra cứu</button>
+      </div>
+    </form>
+
+    {{#if error}}
+      <div class="alert alert-warning">{{error}}</div>
+    {{/if}}
+
+    {{#if booking}}
+      <div class="card">
+        <div class="card-body">
+          <h5>Mã: {{booking.booking_code}}</h5>
+          <p>Hành khách: {{booking.passenger_name}}</p>
+          <p>Tuyến: {{booking.route_name}}</p>
+          <p>Khởi hành: {{datetime booking.departure_time}}</p>
+          <p>Ghế: 
+            {{#each seats}}
+              <span class="badge bg-secondary">{{seat_code}}</span>
+            {{/each}}
+          </p>
+          <p>Trạng thái: <strong>{{booking.status}}</strong></p>
+          <p>Tổng tiền: {{money booking.total_amount}}</p>
+          <a href="/booking/ticket/{{booking.booking_code}}" class="btn btn-sm btn-primary">Xem vé</a>
+        </div>
+      </div>
+    {{/if}}
+  </div>
+</div>

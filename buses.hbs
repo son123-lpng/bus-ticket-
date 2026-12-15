@@ -1,0 +1,35 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Quản lý xe</h2>
+  <a href="/admin/buses/add" class="btn btn-primary">+ Thêm xe</a>
+</div>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Biển số</th>
+      <th>Loại xe</th>
+      <th>Số ghế</th>
+      <th>Mô tả</th>
+      <th>Trạng thái</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each buses}}
+      <tr>
+        <td>{{plate_number}}</td>
+        <td>{{bus_type}}</td>
+        <td>{{total_seats}}</td>
+        <td>{{description}}</td>
+        <td>{{#if is_active}}Active{{else}}Ẩn{{/if}}</td>
+        <td>
+          <a href="/admin/buses/{{id}}/edit" class="btn btn-sm btn-outline-primary">Sửa</a>
+          <form action="/admin/buses/{{id}}/delete" method="POST" class="d-inline" onsubmit="return confirm('Xóa xe này?')">
+            <button class="btn btn-sm btn-outline-danger">Xóa</button>
+          </form>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+<a href="/admin" class="btn btn-secondary">← Dashboard</a>

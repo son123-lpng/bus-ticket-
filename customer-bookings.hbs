@@ -1,0 +1,48 @@
+<h2 class="mb-2">Vé của tài khoản</h2>
+<p class="text-muted small">Hiển thị cả vé chưa thanh toán và đã thanh toán. Hủy vé sẽ giữ lại lịch sử, đồng thời trả ghế về chuyến.</p>
+{{#if created}}<div class="alert alert-success">Đã tạo vé {{created}} và liên kết với tài khoản này.</div>{{/if}}
+<a class="btn btn-dark mb-3" href="/admin/customers/{{customer.id}}/bookings/add">+ Tạo vé cho khách này</a>
+<div class="card card-body mb-3">
+  <div><strong>Họ tên:</strong> {{customer.full_name}}</div>
+  <div><strong>Email:</strong> {{customer.email}}</div>
+  <div><strong>Số điện thoại:</strong> {{customer.phone}}</div>
+</div>
+
+{{#if bookings.length}}
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover">
+      <thead><tr><th>Mã vé</th><th>Hành khách</th><th>Tuyến</th><th>Khởi hành</th><th>Số tiền</th><th>Thanh toán</th><th>Thao tác</th></tr></thead>
+      <tbody>
+        {{#each bookings}}
+          <tr>
+            <td><strong>{{booking_code}}</strong></td>
+            <td>{{passenger_name}}<br><small>{{passenger_phone}}</small></td>
+            <td>{{route_name}}</td>
+            <td>{{datetime departure_time}}</td>
+            <td>{{money total_amount}}</td>
+            <td>
+              {{#if (eq status "paid")}}<span class="badge bg-success">Đã thanh toán</span>
+              {{else if (eq status "pending")}}<span class="badge bg-warning text-dark">Chưa thanh toán</span>
+              {{else}}<span class="badge bg-secondary">{{status}}</span>{{/if}}
+            </td>
+            <td class="text-nowrap">
+              <a class="btn btn-sm btn-outline-primary" href="/booking/ticket/{{booking_code}}">Xem vé</a>
+              <a class="btn btn-sm btn-outline-secondary" href="/admin/bookings/{{id}}/edit">Điều chỉnh</a>
+              {{#unless (eq status "cancelled")}}
+                <form method="POST" action="/admin/bookings/{{id}}/cancel" class="d-inline" onsubmit="return confirm('Hủy vé này? Ghế sẽ được trả lại chuyến.')">
+                  <button class="btn btn-sm btn-outline-danger">Hủy vé</button>
+                </form>
+              {{/unless}}
+              <form method="POST" action="/admin/bookings/{{id}}/delete" class="d-inline" onsubmit="return confirm('Xóa vĩnh viễn vé này? Dữ liệu vé sẽ không thể khôi phục.')">
+                <button class="btn btn-sm btn-danger">Xóa vé</button>
+              </form>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <div class="alert alert-info">Tài khoản này chưa đặt vé nào.</div>
+{{/if}}
+<a href="/admin/customers" class="btn btn-secondary">← Tra cứu tài khoản khác</a>

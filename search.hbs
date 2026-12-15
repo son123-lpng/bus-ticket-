@@ -1,0 +1,57 @@
+<h2 class="mb-4">Kết quả tìm kiếm</h2>
+
+<!-- Form tìm lại -->
+<div class="card mb-4">
+  <div class="card-body">
+    <form action="/trips/search" method="GET" class="row g-2">
+      <div class="col-md-3">
+        <input type="text" name="from" class="form-control" list="cityList" placeholder="Điểm đi" value="{{query.from}}">
+      </div>
+      <div class="col-md-3">
+        <input type="text" name="to" class="form-control" list="cityList" placeholder="Điểm đến" value="{{query.to}}">
+      </div>
+      <div class="col-md-3">
+        <input type="date" name="date" class="form-control" value="{{query.date}}">
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Tìm lại</button>
+      </div>
+    </form>
+    <datalist id="cityList">
+      {{#each cities}}
+        <option value="{{this}}">
+      {{/each}}
+    </datalist>
+  </div>
+</div>
+
+{{#if trips.length}}
+  <p class="text-muted">Tìm thấy {{trips.length}} chuyến</p>
+  <div class="list-group">
+    {{#each trips}}
+      <div class="list-group-item list-group-item-action">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="mb-1">{{route_name}}</h5>
+            <p class="mb-1 small text-muted">
+              {{from_station}} → {{to_station}} · {{bus_type}}
+            </p>
+            <p class="mb-0">
+              Khởi hành: <strong>{{datetime departure_time}}</strong>
+              {{#if arrival_time}} · Đến: {{datetime arrival_time}}{{/if}}
+            </p>
+          </div>
+          <div class="text-end">
+            <div class="fs-5 text-primary fw-bold">{{money price}}</div>
+            <div class="small mb-2">Còn {{available_seats}} ghế</div>
+            <a href="/trips/{{id}}" class="btn btn-sm btn-primary">Chọn chuyến</a>
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="alert alert-warning">
+    Không tìm thấy chuyến phù hợp. Thử đổi ngày hoặc điểm đi/đến.
+  </div>
+{{/if}}

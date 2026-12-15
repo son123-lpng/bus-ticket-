@@ -1,0 +1,24 @@
+<div class="admin-heading mb-4">
+  <div><p class="eyebrow mb-1">BUSTICKET MANAGEMENT</p><h2 class="mb-1">Bảng điều khiển</h2><p class="text-muted mb-0">Tổng quan hoạt động hệ thống</p></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="stat-card"><span class="stat-label">Tổng vé đã đặt</span><strong class="stat-value">{{ticketCount}}</strong><small>Vé pending, paid và checked-in; không tính vé hủy/hết hạn</small></div></div>
+  <div class="col-md-6"><div class="stat-card"><span class="stat-label">Chuyến xe hôm nay</span><strong class="stat-value">{{tripsToday}}</strong><small>Số chuyến thực tế trong database</small></div></div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-body p-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3"><div><h5 class="mb-1">Thống kê chuyến xe theo khung giờ</h5><small class="text-muted">Số liệu minh họa, không phải dữ liệu vận hành thực tế</small></div><span class="badge text-bg-info">Dữ liệu mẫu</span></div>
+  <canvas id="tripChart" height="100" aria-label="Biểu đồ chuyến xe minh họa"></canvas>
+</div></div>
+<div class="row g-3">
+  <div class="col-md-4"><div class="admin-link-card"><h5>Quản lý tuyến</h5><a href="/admin/routes" class="btn btn-dark btn-sm">Mở quản lý</a></div></div>
+  <div class="col-md-4"><div class="admin-link-card"><h5>Quản lý xe</h5><a href="/admin/buses" class="btn btn-dark btn-sm">Mở quản lý</a></div></div>
+  <div class="col-md-4"><div class="admin-link-card"><h5>Quản lý chuyến xe</h5><a href="/admin/trips" class="btn btn-dark btn-sm">Mở quản lý</a></div></div>
+  <div class="col-md-4"><div class="admin-link-card"><h5>Tài khoản và vé</h5><a href="/admin/customers" class="btn btn-dark btn-sm">Tra cứu khách</a></div></div>
+  <div class="col-md-4"><div class="admin-link-card"><h5>Tin tức</h5><a href="/admin/news" class="btn btn-dark btn-sm">Mở quản lý</a></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const chartCanvas = document.getElementById('tripChart');
+  if (chartCanvas) new Chart(chartCanvas, { type: 'bar', data: { labels: ['06:00','08:00','10:00','12:00','14:00','16:00','18:00','20:00'], datasets: [{ label: 'Số chuyến (minh họa)', data: [12,19,15,24,18,29,22,14], borderRadius: 7, backgroundColor: '#25364a' }] }, options: { responsive: true, plugins: { legend: { display: true } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+</script>
+<p class="text-muted small mt-4">Chỉ tài khoản có role = admin mới được truy cập khu vực này.</p>

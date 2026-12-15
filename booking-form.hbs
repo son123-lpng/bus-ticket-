@@ -1,0 +1,26 @@
+<h2 class="mb-3">Điều chỉnh thông tin vé {{booking.booking_code}}</h2>
+<div class="alert alert-info">
+  Admin chỉ được điều chỉnh thông tin hành khách. Tuyến xe, chuyến xe và giờ khởi hành được khóa, không thể thay đổi.
+</div>
+<div class="card card-body mb-3">
+  <p><strong>Tuyến:</strong> {{booking.route_name}}</p>
+  <p><strong>Khởi hành:</strong> {{datetime booking.departure_time}}</p>
+  <p><strong>Ghế:</strong> {{#each seats}}<span class="badge bg-secondary">{{seat_code}}</span> {{/each}}</p>
+  <p class="mb-0"><strong>Trạng thái:</strong> {{booking.status}}</p>
+</div>
+<form method="POST" action="/admin/bookings/{{booking.id}}">
+  <div class="mb-3">
+    <label class="form-label">Họ tên hành khách</label>
+    <input class="form-control" name="passenger_name" value="{{booking.passenger_name}}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Số điện thoại</label>
+    <input class="form-control" name="passenger_phone" value="{{booking.passenger_phone}}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" type="email" name="passenger_email" value="{{booking.passenger_email}}">
+  </div>
+  <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+  <a class="btn btn-secondary" href="/admin/customers/{{booking.user_id}}/bookings">Quay lại</a>
+</form>

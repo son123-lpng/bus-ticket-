@@ -1,0 +1,27 @@
+{
+  "name": "bus-ticket-booking",
+  "version": "1.0.0",
+  "description": "He thong dat ve xe khach lien tinh - Do an",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "import": "node import-data.js",
+    "create-db": "echo 'Hay chay file create-tables.sql tren Supabase hoac psql'"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-handlebars": "^8.0.1",
+    "express-session": "^1.18.1",
+    "knex": "^3.1.0",
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

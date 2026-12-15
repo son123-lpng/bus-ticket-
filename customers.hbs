@@ -1,0 +1,34 @@
+<h2 class="mb-3">Tra cứu và quản lý tài khoản</h2>
+<form method="GET" action="/admin/customers" class="card card-body mb-4">
+  <label class="form-label" for="phone">Tra cứu theo số điện thoại</label>
+  <div class="input-group">
+    <input id="phone" name="phone" class="form-control" value="{{phone}}" placeholder="Nhập số điện thoại">
+    <button class="btn btn-primary" type="submit">Tìm tài khoản</button>
+    <a class="btn btn-outline-secondary" href="/admin/customers">Hiện tất cả</a>
+  </div>
+</form>
+
+{{#if searched}}
+  <p class="text-muted">Kết quả tra cứu theo số điện thoại: {{phone}}</p>
+{{else}}
+  <p class="text-muted">Danh sách được lấy trực tiếp từ cơ sở dữ liệu, bao gồm cả tài khoản đăng ký mới.</p>
+{{/if}}
+
+{{#if customers.length}}
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover">
+      <thead><tr><th>Họ tên</th><th>Email</th><th>Số điện thoại</th><th>Loại tài khoản</th><th>Ngày tạo</th><th></th></tr></thead>
+      <tbody>
+        {{#each customers}}
+          <tr>
+            <td>{{full_name}}</td><td>{{email}}</td><td>{{phone}}</td><td>{{role}}</td><td>{{datetime created_at}}</td>
+            <td><a class="btn btn-sm btn-primary" href="/admin/customers/{{id}}/bookings">Xem toàn bộ vé</a></td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <div class="alert alert-warning">{{#if searched}}Không tìm thấy tài khoản có số điện thoại này.{{else}}Chưa có tài khoản nào.{{/if}}</div>
+{{/if}}
+<a href="/admin" class="btn btn-secondary">← Dashboard</a>

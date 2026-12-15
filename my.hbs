@@ -1,0 +1,43 @@
+<h2 class="mb-4">Vé của tôi</h2>
+
+{{#if list.length}}
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Mã đặt chỗ</th>
+          <th>Tuyến</th>
+          <th>Khởi hành</th>
+          <th>Số tiền</th>
+          <th>Trạng thái</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each list}}
+          <tr>
+            <td><strong>{{booking_code}}</strong></td>
+            <td>{{route_name}}</td>
+            <td>{{datetime departure_time}}</td>
+            <td>{{money total_amount}}</td>
+            <td>
+              {{#if (eq status "paid")}}
+                <span class="badge bg-success">Đã thanh toán</span>
+              {{else if (eq status "pending")}}
+                <span class="badge bg-warning">Chờ thanh toán</span>
+              {{else}}
+                <span class="badge bg-secondary">{{status}}</span>
+              {{/if}}
+            </td>
+            <td>
+              <a href="/booking/ticket/{{booking_code}}" class="btn btn-sm btn-outline-primary">Xem</a>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <p class="text-muted">Bạn chưa có vé nào.</p>
+  <a href="/trips/search" class="btn btn-primary">Tìm chuyến ngay</a>
+{{/if}}

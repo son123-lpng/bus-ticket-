@@ -1,0 +1,25 @@
+<h2 class="mb-3">{{title}}</h2>
+<form method="POST" action="{{#if bus}}/admin/buses/{{bus.id}}{{else}}/admin/buses{{/if}}">
+  <div class="mb-3">
+    <label class="form-label">Biển số</label>
+    <input type="text" name="plate_number" class="form-control" value="{{bus.plate_number}}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Loại xe</label>
+    <input type="text" name="bus_type" class="form-control" value="{{bus.bus_type}}" placeholder="VD: Limousine 9 chỗ">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Số ghế</label>
+    <input type="number" name="total_seats" class="form-control" value="{{bus.total_seats}}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Mô tả</label>
+    <textarea name="description" class="form-control" rows="2">{{bus.description}}</textarea>
+  </div>
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" name="is_active" id="active" {{#if bus.is_active}}checked{{/if}} {{#unless bus}}checked{{/unless}}>
+    <label class="form-check-label" for="active">Đang hoạt động</label>
+  </div>
+  <button type="submit" class="btn btn-primary">Lưu</button>
+  <a href="/admin/buses" class="btn btn-secondary">Hủy</a>
+</form>
